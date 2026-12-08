@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Рисунки сайта: логотип, лицо этикетки каждой линии (по макетам для печати), пара на крючке, стежки, знаки ухода.
-Всё - свой вектор; чужих фотографий на сайте нет."""
+"""Рисунки сайта: логотип, лицо этикетки каждой линии (по макетам для печати), стежки, знаки ухода.
+Пары на крючке - картинки из «Valmonte_упаковка_обзор.pdf» (src/img/pairs, поставлены 08.12.2026 по просьбе Балташа, «пока»);
+Basic - такой же макет из техописания Basic. pair_svg - прежний векторный рисунок пары, сейчас не используется."""
 import os, re, math
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -127,6 +128,13 @@ def pair_svg(key, big=False):
             % (SOCK2, L['sock'], SOCK2, SOCK, L['sock'], SOCK, u, SOCK, u, SOCK, u))
     lab = '<rect x="36" y="350.5" width="128" height="124" fill="#000" opacity=".22"/><g transform="translate(36 348)">%s</g>' % _label(key)
     return '<svg class="pair-svg" viewBox="0 0 200 484" aria-hidden="true">%s%s%s%s</svg>' % (defs, sock, hook, lab)
+
+
+def pair_img(key, alt='', big=False, eager=False):
+    """пара в упаковке: макет из обзора упаковки"""
+    f = 'kids-big' if (big and key == 'kids') else key
+    return '<img class="pair-img" src="/assets/img/pairs/%s.webp" width="580" height="1130" alt="%s"%s>' % (
+        f, alt, '' if eager else ' loading="lazy"')
 
 
 def care_icon(kind, mode):

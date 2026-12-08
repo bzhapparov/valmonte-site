@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'docs'); SRC = os.path.join(HERE, 'src')
 SITE = 'https://valmonte.kz'
 LANGS = ('ru', 'kk'); PREFIX = {'ru': '', 'kk': '/kz'}
-VER = '4'
+VER = '5'
 
 
 def T(v, lang):
@@ -122,7 +122,7 @@ def care_list(kind, lang):
 def home(lang):
     H = C.HOME
     rail = ''.join('<a class="pair" href="%s" style="--i:%d">%s<span class="pair-cap">%s</span></a>' % (
-        url(lang, '/collection/%s/' % k), i, A.pair_svg(k), C.LINES[k]['title']) for i, k in enumerate(C.RAIL))
+        url(lang, '/collection/%s/' % k), i, A.pair_img(k, eager=True), C.LINES[k]['title']) for i, k in enumerate(C.RAIL))
     facts = ''.join('<li>%s<h3>%s</h3><p>%s</p></li>' % (A.stitch_one(), T(h, lang), T(p, lang)) for h, p in H['facts'])
     cards = ''.join(line_card(k, lang) for k in C.ORDER)
     body = ('<section class="hero"><div class="wrap hero-txt">'
@@ -185,7 +185,7 @@ def line_page(key, lang):
             '<details><summary>%s</summary><p>%s</p><p><a class="tel" href="tel:%s">%s</a></p></details>'
             '</div></section>'
             '<section class="wrap sec"><h2>%s</h2><div class="lgrid three">%s</div></section>') % (
-        L['panel'], A.pair_svg(key, big=True), T(U['art_note'], lang),
+        L['panel'], A.pair_img(key, esc('Valmonté %s: %s' % (L['title'].capitalize(), T(U['art_alt'], lang))), big=True, eager=True), T(U['art_note'], lang),
         url(lang, '/collection/'), T(C.NAV['collection'], lang), L['title'],
         T(L['material'], lang), L['title'], T(L['lead'], lang),
         ('<p class="pline">%s <small>%s</small></p>' % (pr, T(U['per_pair'], lang))) if pr else '',
