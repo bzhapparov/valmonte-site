@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://valmonte.kz/sitemap.xml
