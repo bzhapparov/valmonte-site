@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'docs'); SRC = os.path.join(HERE, 'src')
 SITE = 'https://valmonte.kz'
 LANGS = ('ru', 'kk'); PREFIX = {'ru': '', 'kk': '/kz'}
-VER = '3'
+VER = '4'
 
 
 def T(v, lang):
@@ -82,12 +82,12 @@ def footer(lang):
             '<div class="foot-contact"><a class="tel" href="tel:%s">%s</a><p>%s</p></div>'
             '</div><div class="wrap foot-legal"><span>© 2026 Valmonté</span><span>%s</span></div></footer>'
             '<script src="/assets/site.js?v=%s" defer></script></body></html>') % (
-        A.logo('logo-f', accent='var(--camel)'), T(C.UI['origin_full'], lang), T(C.UI['menu'], lang), links,
+        A.logo('logo-f', accent='var(--camel)'), T(C.UI['made'], lang), T(C.UI['menu'], lang), links,
         C.TEL_RAW, C.TEL, T(C.UI['importer'], lang), T(C.UI['city'], lang), VER)
 
 
-def page(lang, path, cur, title, desc, body):
-    return head(lang, path, title, desc) + header(lang, path, cur) + body + footer(lang)
+def page(lang, path, cur, title, desc, body, nav_path=None):
+    return head(lang, path, title, desc) + header(lang, nav_path or path, cur) + body + footer(lang)
 
 
 def price(v, lang):
@@ -236,7 +236,8 @@ def buy(lang):
 def notfound():
     body = ('<section class="wrap phead nf"><p class="eyebrow">404</p><h1>Страница не найдена · Бет табылмады</h1>'
             '<p class="cta"><a class="btn" href="/">На главную</a><a class="link" href="/kz/">Басты бетке</a></p></section>')
-    return page('ru', '/404.html', None, 'Страница не найдена | Valmonté', 'Страница не найдена', body)
+    t = page('ru', '/404.html', None, 'Страница не найдена | Valmonté', 'Страница не найдена', body, nav_path='/').replace('<meta name="viewport"', '<meta name="robots" content="noindex"><meta name="viewport"', 1)
+    return re.sub(r'<link rel="(?:alternate|canonical)"[^>]*>', '', t)
 
 
 # ---------- сборка ----------

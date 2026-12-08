@@ -53,7 +53,7 @@ p{text-wrap:pretty}
 .menu a{padding:16px 0;font-size:13px;border-bottom:1px solid var(--rule)}
 .menu .lang{margin:18px 0 0;justify-self:start}
 .menu .lang a{border:0}
-@media (max-width:900px){
+@media (max-width:1100px){
   .top-in{grid-template-columns:auto 1fr;height:62px}
   .nav{display:none}.burger{display:block}
 }
