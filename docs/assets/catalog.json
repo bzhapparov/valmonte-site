@@ -259,7 +259,7 @@
    "key": "denver",
    "title": "Denver",
    "group": "cotton",
-   "price": null,
+   "price": 12500,
    "material": {
     "ru": "Мерсеризованный хлопок · 95 %",
     "kk": "Мерсерленген мақта · 95 %"
