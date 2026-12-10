@@ -345,7 +345,7 @@ def main():
         for p, t in pg:
             write(url(lang, p), t); paths.append(url(lang, p))
     write('/404.html', notfound())
-    open(os.path.join(OUT, 'CNAME'), 'w').write('valmonte.kz\n')
+    open(os.path.join(OUT, 'CNAME'), 'w').write('valmonte.kz')
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
