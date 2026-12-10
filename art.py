@@ -149,3 +149,17 @@ def care_icon(kind, mode):
     elif kind == 'iron': s += '<path d="M4 20 H24 L21.5 9 H12 C7.5 9 5 14 4 20 Z"/>' + cross
     else: s += '<circle cx="14" cy="14" r="10"/>' + cross
     return s + '</svg>'
+
+
+ICONS = dict(
+    bag='<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    chat='<path d="M4 5h16v11H9l-5 4V5Z"/>',
+    arrow='<path d="M5 12h14M13 6l6 6-6 6"/>',
+    close='<path d="M6 6l12 12M18 6 6 18"/>',
+    send='<path d="M4 12 20 4l-6 16-3-7-7-1Z"/>',
+)
+
+
+def icon(name):
+    return ('<svg class="ic ic-%s" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" '
+            'stroke-linecap="round" stroke-linejoin="round">%s</svg>') % (name, ICONS[name])
