@@ -75,7 +75,7 @@
   function productCards(items) {
     node((items || []).filter(function (i) { return VAL.lines[i.line]; }).map(function (i) {
       var L = VAL.lines[i.line], c = V.lineColour(i.line, i.colour || V.colour());
-      return '<a class="pc" href="' + L.url + '"><img src="' + V.pairSrc(i.line, c) + '" alt=""><b>' + L.title + '</b><span>' + (L.price ? V.money(L.price) : t.price_later_short) + '</span></a>';
+      return '<a class="pc" href="' + L.url + '"><img src="' + V.pairSrc(i.line, c) + '" alt=""><b>' + L.title + '</b><span>' + (L.price ? V.money(L.price) : (L.range || t.price_later_short)) + '</span></a>';
     }).join(''), 'cards');
   }
 

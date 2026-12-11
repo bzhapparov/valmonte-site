@@ -378,7 +378,7 @@
    "key": "wool",
    "title": "Wool",
    "group": "warm",
-   "price": null,
+   "price": 16000,
    "material": {
     "ru": "Шерсть · 60 %",
     "kk": "Жүн · 60 %"
@@ -445,7 +445,7 @@
    "key": "cashmere",
    "title": "Cashmere",
    "group": "warm",
-   "price": null,
+   "price": 17500,
    "material": {
     "ru": "Кашемир · 87 %",
     "kk": "Кашемир · 87 %"
@@ -502,7 +502,7 @@
    "key": "silk",
    "title": "Silk",
    "group": "silk",
-   "price": null,
+   "price": 17500,
    "material": {
     "ru": "Шёлк · 92 %",
     "kk": "Жібек · 92 %"
@@ -609,7 +609,12 @@
     "vinaccia",
     "muschio",
     "mukufa"
+   ],
+   "price_range": [
+    1000,
+    1200
    ]
   }
- ]
+ ],
+ "hours": "10:00–21:00"
 }

@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'docs'); SRC = os.path.join(HERE, 'src')
 SITE = 'https://valmonte.kz'
 LANGS = ('ru', 'kk'); PREFIX = {'ru': '', 'kk': '/kz'}
-VER = '22'
+VER = '23'
 CAT = json.load(open(os.path.join(HERE, 'catalog.json'), encoding='utf-8'))
 LINE = {l['key']: l for l in CAT['lines']}
 DEF = 'abisso'
@@ -36,9 +36,16 @@ def pair(key, lang, eager=False, cls='pair-img'):
         cls, key, key, line_colour(key), LINE[key]['title'], '' if eager else ' loading="lazy"')
 
 
+def range_text(key):
+    r = LINE[key].get('price_range')
+    return ('{:,}'.format(r[0]).replace(',', '&nbsp;') + '–' + money(r[1])) if r else ''
+
+
 def price_html(key, lang, small=True):
     p = LINE[key]['price']
     if p: return '<span class="price">%s</span>%s' % (money(p), (' <small>%s</small>' % T(S.UI['per_pair'], lang)) if small else '')
+    if LINE[key].get('price_range'):
+        return '<span class="price">%s</span>%s' % (range_text(key), (' <small>%s</small>' % T(S.UI['per_pair'], lang)) if small else '')
     return '<span class="price later">%s</span>' % T(S.UI['price_later_short'], lang)
 
 
@@ -103,13 +110,13 @@ def footer(lang):
     return ('</main><footer class="foot"><div class="wrap foot-in">'
             '<div class="foot-brand">%s<p>%s</p></div>'
             '<nav class="foot-nav" aria-label="%s">%s</nav>'
-            '<div class="foot-contact"><a class="tel" href="tel:%s">%s</a><p>%s</p></div>'
+            '<div class="foot-contact"><a class="tel" href="tel:%s">%s</a><p>%s<br>%s</p></div>'
             '</div><div class="wrap foot-legal"><span>© 2026 Valmonté · %s</span><span class="foot-ll">%s</span></div></footer>'
             '<button class="opbtn" type="button" data-open-chat>%s<span>%s</span></button>'
             '<script src="/assets/data.%s.js?v=%s"></script><script src="/assets/site.js?v=%s" defer></script>'
             '<script src="/assets/shop.js?v=%s" defer></script><script src="/assets/chat.js?v=%s" defer></script></body></html>') % (
         A.logo('logo-f', accent='var(--camel)'), T(C.UI['made'], lang), T(C.UI['menu'], lang), links,
-        C.TEL_RAW, C.TEL, T(C.UI['importer'], lang), T(C.UI['city'], lang), legal,
+        C.TEL_RAW, C.TEL, T(C.UI['hours'], lang), T(C.UI['importer'], lang), T(C.UI['city'], lang), legal,
         A.icon('chat'), T(S.UI['op'], lang), lang, VER, VER, VER, VER)
 
 
@@ -209,7 +216,12 @@ def line_page(key, lang):
                      '<div class="szs" role="radiogroup" aria-label="%s"></div><p class="opt-err" hidden>%s</p></div>') % (
             T(X['size'], lang), esc(T(X['ask_size'], lang) + ': ' + K['title']), T(X['ask_size'], lang), T(X['size'], lang), T(X['choose_size'], lang))
     pr = K['price']
-    price = ('<p class="pline">%s <small>%s</small></p>' % (money(pr), T(X['per_pair'], lang))) if pr else '<p class="pline later">%s</p>' % T(X['price_later'], lang)
+    if pr:
+        price = '<p class="pline">%s <small>%s</small></p>' % (money(pr), T(X['per_pair'], lang))
+    elif K.get('price_range'):
+        price = '<p class="pline">%s <small>%s</small></p><p class="note">%s</p>' % (range_text(key), T(X['per_pair'], lang), T(X['range_note'], lang))
+    else:
+        price = '<p class="pline later">%s</p>' % T(X['price_later'], lang)
     buy = ('<form class="buybox" data-buy="%s" novalidate>'
            '<div class="opt"><p class="opt-l">%s: <b data-colour-name></b></p>%s</div>%s%s'
            '<div class="buyrow"><div class="qty" role="group" aria-label="%s"><button type="button" data-q="-1" aria-label="−">−</button><output>1</output><button type="button" data-q="1" aria-label="+">+</button></div>'
@@ -233,7 +245,7 @@ def line_page(key, lang):
         T(U['comp'], lang), comp, T(L['origin'], lang),
         T(U['sizes'], lang), size_table(lang, L['sizes']), T(U['size_note'], lang),
         T(U['care'], lang), care_list(L['care'], lang), T(U['care_note'], lang),
-        (K['title'] + ' · ' + (money(pr) if pr else T(X['price_later_short'], lang))), T(X['add'], lang),
+        (K['title'] + ' · ' + (money(pr) if pr else (range_text(key) or T(X['price_later_short'], lang)))), T(X['add'], lang),
         T(U['others'], lang), ''.join(card(k, lang) for k in L['see']))
     title = '%s — %s | Valmonté' % (L['title'].capitalize(), T(L['lead'], lang))
     return page(lang, '/collection/%s/' % key, 'collection', title, T(L['desc'], lang), body, body_cls='pdp-page')
@@ -301,7 +313,7 @@ def data_js(lang):
              privacy=url(lang, '/privacy/'), def_colour=DEF, q=[T(q, lang) for q in S.HOME['op_q']],
              colours=[dict(key=c['key'], hex=c['hex'], name=T(c, lang), accent=ACCENT[c['key']]) for c in CAT['colours']],
              sizes=CAT['sizes'], aud={k: T(v, lang) for k, v in CAT['audiences'].items()},
-             lines={l['key']: dict(title=l['title'], price=l['price'], audiences=l['audiences'], colours=l['colours'],
+             lines={l['key']: dict(title=l['title'], price=l['price'], range=range_text(l['key']).replace('&nbsp;', '\u00a0'), audiences=l['audiences'], colours=l['colours'],
                                    comp=T(C.LINES[l['key']]['comp_short'], lang), url=url(lang, '/collection/%s/' % l['key'])) for l in CAT['lines']},
              t=t)
     return 'window.VAL=' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';'

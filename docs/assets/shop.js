@@ -115,7 +115,7 @@
         return '<div class="ci-row"><a class="ci-th" href="' + L.url + '"><img src="' + V.pairSrc(i.line, i.colour) + '" alt=""></a>' +
           '<div class="ci-t"><b>' + L.title + '</b><span>' + label(i) + '</span>' +
           '<div class="ci-q"><button type="button" data-i="' + n + '" data-act="-1" aria-label="−">−</button><output>' + i.qty + '</output><button type="button" data-i="' + n + '" data-act="1" aria-label="+">+</button></div></div>' +
-          '<div class="ci-r"><span>' + (L.price ? V.money(L.price * i.qty) : t.price_later_short) + '</span><button type="button" data-i="' + n + '" data-act="rm">' + t.remove + '</button></div></div>';
+          '<div class="ci-r"><span>' + (L.price ? V.money(L.price * i.qty) : (L.range || t.price_later_short)) + '</span><button type="button" data-i="' + n + '" data-act="rm">' + t.remove + '</button></div></div>';
       }).join('');
       foot.hidden = false;
       foot.innerHTML = '<div class="sum"><span>' + t.subtotal + '</span><b>' + (total() ? V.money(total()) : '—') + '</b></div>' +
